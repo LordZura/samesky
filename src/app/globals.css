@@ -1,0 +1,547 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   same sky --- design system
+
+   The whole site runs on one idea: a night sky with a thread of light
+   running through it, and warm paper artefacts pinned onto that sky.
+
+   The rule that keeps it coherent:
+     - if a human wrote it, it sits on PAPER (warm off-white, grain, ink)
+     - if the app is saying it, it sits on NIGHT (deep violet, mist text)
+
+   Two people, two lights: she is the violet one, he is the warm one.
+   Everything else is neutral so the purple never turns into soup.
+   ========================================================================== */
+
+@theme {
+  /* --- night: the canvas ------------------------------------------------ */
+  --color-night-950: #07050c;
+  --color-night-900: #0b0812;
+  --color-night-850: #100c19;
+  --color-night-800: #15101f;
+  --color-night-700: #1b1528;
+  --color-night-600: #241d34;
+  --color-night-500: #2f2742;
+  --color-night-400: #403754;
+  --color-night-300: #574c6e;
+
+  /* --- iris: the identity ----------------------------------------------- */
+  --color-iris-50: #f5f1ff;
+  --color-iris-100: #eae2ff;
+  --color-iris-200: #d8caff;
+  --color-iris-300: #bfa8ff;
+  --color-iris-400: #a585fc;
+  --color-iris-500: #8d67f2;
+  --color-iris-600: #764bde;
+  --color-iris-700: #6039b8;
+  --color-iris-800: #482b8a;
+  --color-iris-900: #311d5c;
+
+  /* --- mist: neutral type + chrome on night ----------------------------- */
+  --color-mist-100: #ede9f2;
+  --color-mist-200: #cfc8da;
+  --color-mist-300: #ada4bd;
+  --color-mist-400: #8b819d;
+  /* 4.6:1 on the night background - the floor for the small annotation type */
+  --color-mist-500: #7d7492;
+  --color-mist-600: #4e4760;
+
+  /* --- paper: anything we wrote ourselves ------------------------------- */
+  --color-paper: #f3efe5;
+  --color-paper-dim: #e7e1d4;
+  --color-paper-edge: #d6cfbe;
+  --color-ink: #17131e;
+  --color-ink-soft: #4e4657;
+  /* 5.0:1 on paper - dates and captions have to stay readable */
+  --color-ink-faint: #6b6377;
+
+  /* --- ember: the single warm accent ------------------------------------ */
+  --color-ember-200: #fbe0c4;
+  --color-ember-300: #f8c89b;
+  --color-ember-400: #f0a868;
+  --color-ember-500: #dd8b45;
+
+  /* --- states ----------------------------------------------------------- */
+  --color-danger-300: #f5a3a3;
+  --color-danger-400: #e77b7b;
+  --color-danger-500: #c85a5a;
+
+  /* --- typography ------------------------------------------------------- */
+  --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: var(--font-shantell), var(--font-instrument), ui-rounded, cursive;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* --- shape ------------------------------------------------------------ */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.9375rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* --- motion ----------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+
+  --animate-twinkle: twinkle var(--twinkle-duration, 5s) var(--twinkle-delay, 0s) ease-in-out infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-halo: halo 7s ease-out infinite;
+  --animate-drift: drift var(--drift-duration, 14s) var(--drift-delay, 0s) linear infinite;
+  --animate-draw: draw 2.4s var(--ease-out-soft) both;
+  --animate-rise: rise 0.6s var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.8s ease-in-out infinite;
+}
+
+/* --- keyframes ---------------------------------------------------------- */
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--twinkle-min, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--twinkle-max, 0.9);
+    transform: scale(1.35);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes halo {
+  0% {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--draw-length, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -180% 0;
+  }
+  to {
+    background-position: 180% 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- base --------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* The two people, as light.
+       --hue-a is the owner profile, --hue-b the partner profile; both are read
+       from `profiles.hue` and written onto the canvas element by the
+       authenticated layout, so they are configurable without a deploy.
+       These defaults match the ones in the migration.
+
+       --hue-b doubles as the interface accent: the site belongs to her, so the
+       purple stays the identity no matter which of the two is looking at it. */
+    --hue-a: 32;
+    --hue-b: 270;
+
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-night-950);
+    color: var(--color-mist-100);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Fine grain over the whole canvas --- the thing that stops the dark
+     purple from looking like flat CSS. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.035;
+    mix-blend-mode: soft-light;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    font-variation-settings: 'SOFT' 28, 'WONK' 1;
+  }
+
+  /* Focus that reads as part of the design instead of an OS artefact. */
+  :focus-visible {
+    outline: 2px solid var(--color-iris-300);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--color-iris-500);
+    color: var(--color-iris-50);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  textarea {
+    field-sizing: content;
+  }
+
+  /* iOS refuses to zoom-lock inputs under 16px. */
+  @supports (-webkit-touch-callout: none) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+
+  dialog::backdrop {
+    background: color-mix(in oklab, var(--color-night-950) 78%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* --- utilities ---------------------------------------------------------- */
+
+/**
+ * The ambient canvas: two very soft lights, one per person, sitting behind
+ * everything. Applied to a wrapper element rather than <body> so the hues can
+ * come from the database on the authenticated side of the app.
+ */
+@utility ambient {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(60rem 40rem at 12% -8%, hsl(var(--hue-a) 70% 60% / 0.1), transparent 65%),
+      radial-gradient(55rem 38rem at 92% 4%, hsl(var(--hue-b) 80% 66% / 0.13), transparent 62%),
+      radial-gradient(90rem 60rem at 50% 112%, var(--color-night-850), transparent 70%);
+  }
+}
+
+/** A sheet of warm paper. Used for anything one of us actually wrote. */
+@utility paper {
+  position: relative;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow:
+    0 1px 0 0 var(--color-paper-edge),
+    0 18px 40px -24px hsl(var(--hue-b) 60% 8% / 0.9),
+    0 2px 10px -6px hsl(var(--hue-b) 40% 4% / 0.6);
+}
+
+/** The paper grain + a faint warm vignette so it never looks like a #fff div. */
+@utility paper-grain {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+  }
+}
+
+/** Chrome surface: the app speaking, not us. */
+@utility veil {
+  background-color: color-mix(in oklab, var(--color-night-800) 82%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-night-400) 70%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/** Hairline in the site's own colour rather than a grey border. */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-night-400) 75%, transparent);
+}
+
+/** The recurring "handwritten annotation" voice: dates, captions, labels. */
+@utility annotation {
+  font-family: var(--font-hand);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/** Tiny caps label used above sections. */
+@utility eyebrow {
+  font-size: var(--text-2xs);
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--color-mist-400);
+  font-weight: 500;
+}
+
+/** Numbers that tick must not reflow the layout on every frame. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/** Cheap glow for the thread + beacons. */
+@utility glow-iris {
+  filter: drop-shadow(0 0 6px hsl(var(--hue-b) 90% 70% / 0.55));
+}
+
+@utility glow-ember {
+  filter: drop-shadow(0 0 6px hsl(var(--hue-a) 90% 65% / 0.5));
+}
+
+/** Touch targets: everything interactive gets a real 44px hit area even
+    when the visible control is smaller. */
+@utility tap {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% 50% 50% 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@utility scroll-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 1.25rem,
+    black calc(100% - 1.25rem),
+    transparent 100%
+  );
+}
+
+/** Hide anything that only exists to move. */
+@utility motion-only {
+  @media (prefers-reduced-motion: reduce) {
+    display: none !important;
+  }
+}
+
+/* The signals travelling along the thread.
+   offset-path is what moves them, so they stay hidden entirely where it is
+   unsupported - otherwise they would pile up in the corner at 0,0. */
+@layer utilities {
+  .mote {
+    display: none;
+  }
+
+  @supports (offset-path: path('M 0 0')) {
+    .mote {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mote {
+      display: none;
+    }
+  }
+}
+
+/* Light travelling along the great circle on the map.
+   The offset is two full dash periods, so the loop is seamless. */
+@keyframes globe-flow {
+  to {
+    stroke-dashoffset: -21;
+  }
+}
+
+@layer utilities {
+  .globe-flow {
+    animation: globe-flow 2.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .globe-flow {
+      display: none;
+    }
+  }
+}
+
+/* Keep scrollbars from looking like a different website. */
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --- sheets ------------------------------------------------------------- */
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-sheet][open] {
+  animation: sheet-up 0.32s var(--ease-out-soft) both;
+}
+
+[data-sheet][open]::backdrop {
+  animation: backdrop-in 0.24s ease-out both;
+}
+
+@media (min-width: 640px) {
+  [data-sheet][open] {
+    animation: sheet-pop 0.24s var(--ease-out-soft) both;
+  }
+}
+
+/* --- page transition ---------------------------------------------------- */
+
+/* Applied by app/template.tsx, which remounts on every navigation.
+   Zero JS: the browser plays it because the node is new. */
+.page-enter {
+  animation: rise 0.42s var(--ease-out-soft) both;
+}
+
+/* --- reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Every ambient keyframe above resolves to its resting state at 100%,
+     so collapsing the duration leaves the design intact rather than blank. */
+  body {
+    background-attachment: scroll;
+  }
+}
